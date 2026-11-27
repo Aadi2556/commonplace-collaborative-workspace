@@ -1,21 +1,30 @@
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { Server } from "@hocuspocus/server";
 import { Database } from "@hocuspocus/extension-database";
 import { jwtVerify } from "jose";
 import { canEditDocument, canViewDocument } from "@workspace/shared";
 
-// Load DATABASE_URL from packages/db/.env (the file is read by the server, never printed).
-process.loadEnvFile(
-  fileURLToPath(new URL("../../../packages/db/.env", import.meta.url)),
+// Load DATABASE_URL from packages/db/.env for local development only.
+// In production (Railway) the variables come from the platform instead.
+const envPath = fileURLToPath(
+  new URL("../../../packages/db/.env", import.meta.url),
 );
+if (existsSync(envPath)) {
+  process.loadEnvFile(envPath);
+}
 
 // Imported after the env file is loaded so Prisma sees DATABASE_URL.
 const { prisma } = await import("@workspace/db");
+
 const tokenSecret = process.env.REALTIME_TOKEN_SECRET;
 if (!tokenSecret) {
   throw new Error("REALTIME_TOKEN_SECRET must be set for the realtime server.");
 }
 const tokenSecretBytes = new TextEncoder().encode(tokenSecret);
+
+// Railway provides PORT; locally we fall back to 1234.
+const port = Number(process.env.PORT ?? 1234);
 
 type RealtimeContext = { userId: string };
 
@@ -48,7 +57,7 @@ async function getDocumentAccess(documentId: string, userId: string) {
 }
 
 const server = new Server<RealtimeContext>({
-  port: 1234,
+  port,
   // Wait 2s after the last edit before saving, and never wait longer than 10s.
   debounce: 2000,
   maxDebounce: 10000,
