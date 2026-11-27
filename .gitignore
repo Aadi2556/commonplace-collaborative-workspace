@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+test-results/
+playwright-report/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+packages/db/generated/

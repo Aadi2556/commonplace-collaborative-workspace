@@ -1,0 +1,23 @@
+{
+  "name": "@workspace/realtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "test:realtime": "tsx --test src/collaboration.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@hocuspocus/extension-database": "^4.9.0",
+    "@hocuspocus/server": "^4.9.0",
+    "@workspace/db": "^0.1.0",
+    "@workspace/shared": "*",
+    "jose": "^6.2.18",
+    "yjs": "^13.6.33"
+  }
+}

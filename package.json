@@ -1,0 +1,31 @@
+{
+  "name": "collaborative-workspace",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@workspace/web",
+    "dev:realtime": "npm run dev --workspace=@workspace/realtime",
+    "build": "npm run build --workspace=@workspace/web",
+    "lint": "npm run lint --workspace=@workspace/web",
+    "typecheck": "npm run typecheck --workspace=@workspace/web",
+    "test": "npm run test:unit --workspace=@workspace/shared && npm run test:realtime --workspace=@workspace/realtime",
+    "test:e2e": "playwright test",
+    "db:generate": "npm run db:generate --workspace=@workspace/db",
+    "db:push": "npm run db:push --workspace=@workspace/db"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@prisma/client": "6.19.3",
+    "prisma": "6.19.3"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "overrides": {
+    "@prisma/client": "6.19.3",
+    "prisma": "6.19.3"
+  }
+}
